@@ -1,0 +1,13 @@
+{
+  "id": "free-zdr-monitor",
+  "name": "Free ZDR endpoint bi-weekly monitor",
+  "schedule": "0 9 1,15 * *",
+  "schedule_display": "1st and 15th of each month at 9:00 local time",
+  "prompt": "Run the free-zdr-monitor skill's script. Save its full markdown output (Hermes cron captures stdout automatically). In the chat summary: report viable count this run, deltas vs the previous run if available, any newly-viable or newly-broken endpoints, any provider that dropped from OpenRouter's ZDR list. Do not modify config.yaml or other curriculum files.",
+  "skill": "free-zdr-monitor",
+  "skills": ["free-zdr-monitor"],
+  "repeat": null,
+  "deliver": "local",
+  "enabled": false,
+  "notes": "Disabled by default per Hermes distribution-cron convention. The educator enables this AFTER INSTALL via: `hermes -p teacher-admin cron enable free-zdr-monitor`. (See build/teacher-admin/README.md and the skill's SKILL.md for the same instruction.) Schedule '0 9 1,15 * *' is standard cron: fires at 9:00 local time on the 1st and 15th of each month — approximately bi-weekly. Edit via `hermes -p teacher-admin cron edit free-zdr-monitor` after install. Manual run: `hermes -p teacher-admin cron run free-zdr-monitor`. Cost per run: ~$0 (all free-endpoint calls). Report lives at ~/.hermes/cron/output/free-zdr-monitor/{timestamp}.md."
+}
