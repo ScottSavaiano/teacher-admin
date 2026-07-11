@@ -1,0 +1,70 @@
+# Distribution manifest — teacher-admin
+#
+# Publishing this profile is what makes the curriculum's ADMIN layer survive one
+# person. The three student profiles were always installable; this one was not,
+# so everything operational lived on a single laptop. It does not any more.
+#
+# NOT a student profile. No student installs this. It is for the research teacher
+# and any colleague being trained to run the program.
+
+name: teacher-admin
+version: 0.1.0
+description: |
+  Teacher-Admin — the curriculum and operations agent for the Hermes Research
+  Curriculum at Bronx Science. The fourth agent, and the only one no student
+  talks to. It works with the research TEACHER on three things: authoring the
+  curriculum (turning the project arc into student actions, then into teaching
+  units); running the operations that keep the three student agents alive
+  (OpenRouter keys and guardrails, Google Workspace access, the student
+  installer, publishing profile updates); and keeping the record — the decision
+  log that lets a colleague pick this program up.
+
+  Companion to project-mentor, research-agent, and review-agent. Careful tier =
+  Kimi K2.6 at medium reasoning effort.
+
+author: "Dr. Savaiano (Bronx High School of Science Social Science Research Program)"
+license: "CC-BY-NC-SA-4.0"
+hermes_requires: ">=0.17.0"
+
+env_requires:
+  - name: OPENROUTER_API_KEY
+    description: |
+      An OpenRouter key for the teacher's own use. This is the TEACHER's key —
+      not a student sub-key. It is uncapped in the usual setup, so keep it off
+      shared machines.
+
+      NOTE: the key-management skill in this profile needs a separate
+      OpenRouter *management* key, which is NEVER stored here and never given to
+      the agent. It is prompted for by the bundled script, in your terminal,
+      and held only in memory. A management key can create and delete every API
+      key in the organization; there is no scoped version of it.
+
+# ---------------------------------------------------------------------------
+# Changelog
+#
+#   0.1.0 (2026-07-11) — FIRST PUBLISHED RELEASE.
+#     Previously local-only: teacher-admin had no distribution.yaml, so it could
+#     not be installed by anyone but its author. That was the single largest
+#     succession risk in the program — the curriculum was public, the operations
+#     were not.
+#
+#     Contents at first publish:
+#       SOUL.md          — NEW. Until now this profile ran on the stock Hermes
+#                          default SOUL: it had no role, no identity, and none of
+#                          the voice work done for the student agents. It worked
+#                          only because its author supplied the context in every
+#                          conversation. Written now for a colleague who cannot.
+#       manage-student-keys  — NEW. The OpenRouter runbook: check / rotate /
+#                          provision student keys, with the bundled scripts. The
+#                          skill guides and interprets; the teacher executes. It
+#                          never handles a credential.
+#       develop-arc-actions  — the project arc as student actions/deliverables.
+#       design-teaching-unit — the teaching unit around each arc item.
+#       free-zdr-monitor     — free/ZDR model monitoring.
+#       house-rules          — shared conventions.
+#
+#     Licensing: CC BY-NC-SA 4.0 (was MIT across the student profiles). Free for
+#     any teacher or student to use and adapt; not for commercial resale; adaptations
+#     stay open. The MIT grant on previously distributed versions is irrevocable and
+#     still stands for those versions.
+# ---------------------------------------------------------------------------
