@@ -13,7 +13,19 @@ Key names are deterministic from the roster, so the script can tell by itself wh
 key and rotate vs. create accordingly.
 
     Cohort Year,Student First,Student Last
-    2027,Jane,Doe                          ->  key name: 2027-Jane-Doe
+    2027,Jane,Doe                          ->  key name: 2027-S001   (PSEUDONYMOUS)
+
+PII: THE KEY NAME IS PSEUDONYMOUS, DELIBERATELY.
+------------------------------------------------
+An earlier version named keys `2027-Jane-Doe`. That put every student's FULL NAME into OpenRouter's
+systems — dashboard, activity feed, usage records — linked to their inference activity.
+
+ZDR does NOT cover this. ZDR governs whether the *provider* retains *prompt content*. A key name is
+OpenRouter's own account metadata: it is retained regardless, and it is a direct
+name -> research-activity linkage for a minor.
+
+So keys are named `<cohort>-S<nnn>`. The name <-> ID mapping is written to the roster-map CSV and
+stays on the educator's machine. OpenRouter never learns who S014 is.
 
 WHAT IT ALWAYS DOES FIRST (and why)
 -----------------------------------
@@ -134,9 +146,14 @@ def read_roster(path):
             if not (y and f and l):
                 print(f"  ! skipping incomplete line {n}: {row}")
                 continue
-            h = lambda s: re.sub(r"\s+", "-", s)
-            rows.append({"year": y, "first": f, "last": l,
-                         "key_name": f"{h(y)}-{h(f)}-{h(l)}"})
+            rows.append({"year": y, "first": f, "last": l})
+    # PSEUDONYMOUS key names — never the student's name. Stable per (year, sorted position),
+    # so re-running produces the same ID for the same student.
+    rows.sort(key=lambda r: (r["year"], r["last"].lower(), r["first"].lower()))
+    seq = {}
+    for r in rows:
+        seq[r["year"]] = seq.get(r["year"], 0) + 1
+        r["key_name"] = f"{re.sub(r'[^0-9A-Za-z]', '', r['year'])}-S{seq[r['year']]:03d}"
     return rows
 
 
@@ -175,6 +192,22 @@ def check_allowlist(mgmt, args, repair):
         print(f"  ! {err}")
         return bool(args.force)
     print(f"  guardrail: {g.get('name')!r}")
+
+    # ---- PRIVACY: is Zero Data Retention actually enforced? -------------------------------
+    # Student work (gap paragraphs, data, decisions) is sent to third-party inference providers
+    # — SiliconFlow, NextBit, ModelRun, io.net — i.e. it leaves Google, leaves the school, and in
+    # at least one case leaves the country. ZDR is the control that stops those providers RETAINING
+    # it. decision-history §11 records this as enabled on 2026-06-18. TRUST NOTHING: check it.
+    zdr = g.get("enforce_zdr")
+    if zdr is True:
+        print("  ZDR:       ENFORCED — providers may not retain student work")
+    elif zdr is False or zdr is None:
+        print("  ZDR:       !! NOT ENFORCED !!")
+        print("             Student work is being sent to third-party inference providers with no")
+        print("             retention guarantee. decision-history §11 says this was enabled")
+        print("             2026-06-18. It is not. FIX BEFORE ANY STUDENT USE.")
+    else:
+        print(f"  ZDR:       {zdr!r} (unexpected value — check the dashboard)")
 
     provs = list(g.get("allowed_providers") or [])
     miss_p = [p for p in REQUIRED_PROVIDERS if p not in provs] if provs else []
@@ -271,13 +304,67 @@ def do_check(args):
         raise SystemExit(f"Could not reach the API (HTTP {code}).")
     print("\n  Management key OK.")
     check_allowlist(mgmt, args, repair=False)
+
     print("\n=== EXISTING KEYS ===")
+    low = []
     for k in list_keys(mgmt):
-        lim = k.get("limit")
+        lim, used = k.get("limit"), k.get("usage", 0) or 0
         flag = "  [DISABLED]" if k.get("disabled") else ""
+        note = ""
+        if lim and not k.get("disabled"):
+            pct = used / lim * 100 if lim else 0
+            if pct >= 100:
+                note = "   <-- EXHAUSTED: this student is LOCKED OUT of their mentors"
+                low.append((k.get("name"), used, lim, "exhausted"))
+            elif pct >= 80:
+                note = f"   <-- {pct:.0f}% used"
+                low.append((k.get("name"), used, lim, "low"))
         print(f"  {str(k.get('name')):<30} limit={('$%s' % lim) if lim is not None else 'none':<8}"
-              f" used=${k.get('usage', 0):.2f}{flag}")
+              f" used=${used:.2f}{flag}{note}")
+
+    if low:
+        print("\n=== STUDENTS AT OR NEAR THEIR CAP ===")
+        print("  A key's cap is a HARD STOP — when it is reached the student cannot use their mentors")
+        print("  at all, including for required coursework. Two ways forward:")
+        print("    1. Raise their limit (school money):")
+        print("         python3 provision_student_keys.py --topup <key-name> --limit 25")
+        print("    2. They continue on their OWN OpenRouter key — see 'Bring your own key' in the README.")
+        print("       Their work stays inside Hermes (journals + logs still captured); their spend and")
+        print("       model choice are no longer under your org's guardrail.")
+        for n, u, l, st in low:
+            print(f"    - {n}: ${u:.2f} of ${l:g} ({st})")
     print("\n  Nothing was changed.\n")
+
+
+def do_topup(args):
+    """Raise an existing key's credit limit. The cap is a spend guard, not a ceiling on ambition —
+    when a student hits it they are locked out of required work, so raising it is a normal act."""
+    mgmt = get_mgmt_key(args)
+    keys = {k.get("name"): k for k in list_keys(mgmt)}
+    k = keys.get(args.topup)
+    if not k:
+        raise SystemExit(f"No key named {args.topup!r}. Run --check to list them.")
+    old, used = k.get("limit"), k.get("usage", 0) or 0
+    new = args.limit
+    print(f"\n  {args.topup}")
+    print(f"    used:  ${used:.2f}")
+    print(f"    limit: ${old:g}  ->  ${new:g}")
+    if new <= used:
+        raise SystemExit(f"\n  New limit (${new:g}) is at or below what they have already spent "
+                         f"(${used:.2f}) — they would still be locked out. Raise it further.\n")
+    if args.dry_run:
+        print("\n  (dry run — no change made)\n"); return
+    if input("  Proceed? [y/N]: ").strip().lower() not in ("y", "yes"):
+        print("  Cancelled.\n"); return
+    code, resp = api("PATCH", f"/keys/{k['hash']}", mgmt, {"limit": new})
+    if code != 200:
+        raise SystemExit(f"  PATCH failed (HTTP {code}): {resp}")
+    # never trust a 200 — re-read
+    after = {x.get("name"): x for x in list_keys(mgmt)}.get(args.topup, {})
+    if after.get("limit") == new:
+        print(f"  Raised and verified: ${new:g} (${new - used:.2f} remaining).\n")
+    else:
+        print(f"  !! WRITE DID NOT LAND — limit still ${after.get('limit')}. Fix in the web UI.\n")
 
 
 def run(args):
@@ -386,6 +473,17 @@ def run(args):
         print(f"\n  wrote {len(created)} key(s) -> {out}  (mode 0600)")
         print("  !! LIVE SECRET KEYS. Keep off shared drives and out of git; delete once distributed.")
 
+    # the name <-> pseudonym map. The ONLY place the linkage exists. Stays on this machine.
+    if created and args.out:
+        mp = os.path.expanduser(args.out).replace(".csv", "") + "-roster-map.csv"
+        with open(mp, "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["key_name (what OpenRouter sees)", "cohort_year", "first", "last"])
+            for r in created:
+                w.writerow([r["key_name"], r["year"], r["first"], r["last"]])
+        os.chmod(mp, stat.S_IRUSR | stat.S_IWUSR)
+        print(f"  wrote the name<->pseudonym map -> {mp}  (0600; keep it. OpenRouter never sees names.)")
+
     n_pass = sum(1 for r in created if r.get("status") == "PASS")
     print(f"\n=== SUMMARY: {n_pass}/{len(created)} key(s) PASS ===")
     if created and n_pass != len(created):
@@ -439,7 +537,11 @@ def main():
     p = argparse.ArgumentParser(
         description="OpenRouter student keys: check / rotate / provision. Run with no flags for a menu.",
         formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--check", action="store_true", help="Read-only: models, guardrail, existing keys.")
+    p.add_argument("--check", action="store_true",
+                   help="Read-only: models, guardrail, existing keys, and who is at/near their cap.")
+    p.add_argument("--topup", metavar="KEY_NAME",
+                   help="Raise an existing key's credit limit (use with --limit). A cap is a hard stop: "
+                        "a student who hits it cannot use their mentors at all.")
     p.add_argument("--roster", help="CSV: Cohort Year, Student First, Student Last")
     p.add_argument("--rotate-existing", action="store_true",
                    help="Roster students who already have a key: disable it and issue a fresh one.")
@@ -459,6 +561,8 @@ def main():
 
     if args.check:
         return do_check(args)
+    if args.topup:
+        return do_topup(args)
     if args.roster and (args.rotate_existing or args.provision_new):
         return run(args)
     if args.roster:

@@ -59,14 +59,30 @@ It prompts for the management key (hidden), then the roster CSV, the per-key cap
 a plan and asks for confirmation before changing anything.
 
 The roster is the single source of truth — key names are derived from it, so the script works out by itself who already has
-a key:
+a key. **Key names are PSEUDONYMOUS** — `<cohort>-S<nnn>`, never the student's name:
 
 ```
 Cohort Year,Student First,Student Last
-2027,Jane,Doe                          ->  key name: 2027-Jane-Doe
+2027,Jane,Doe                          ->  key name: 2027-S001   (PSEUDONYMOUS)
 ```
 
+This is deliberate. A key name is OpenRouter *account metadata* — it shows in the dashboard, activity feed, and usage
+records, and **ZDR does not cover it** (ZDR governs whether a provider retains prompt *content*; the key name is retained
+regardless). Naming a key after a minor would put a direct name→research-activity link into a third party's systems. The
+script instead writes the name↔pseudonym map to a local `*-roster-map.csv` (mode `0600`) that never leaves the educator's
+machine; OpenRouter only ever sees `S001`.
+
 Offer to build or validate the roster CSV from the educator's class list. That part is safe to do here.
+
+**Read-only health + budget check.** `python3 provision_student_keys.py --check` lists the models, the guardrail, and every
+existing key **without changing anything** — and it now also (a) verifies **ZDR is actually enforced** on the workspace, and
+(b) flags any student **at or near their spend cap**. A cap is a *hard stop*: when a key is exhausted the student cannot use
+their mentors at all, including for required work.
+
+**Raise an exhausted key.** `python3 provision_student_keys.py --topup <key-name> --limit <n>` raises one key's credit limit
+(school money), refusing if the new limit is at or below what the student has already spent, and re-reading afterward to
+confirm the write landed. The alternative — the student continuing on their own OpenRouter key — is in the README's "Bring
+your own key" note.
 
 **3. Read the output back and interpret it.** Ask the educator to paste the result. Then:
 

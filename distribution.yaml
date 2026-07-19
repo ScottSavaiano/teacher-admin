@@ -8,7 +8,7 @@
 # and any colleague being trained to run the program.
 
 name: teacher-admin
-version: 0.1.0
+version: 0.2.0
 description: |
   Teacher-Admin — the curriculum and operations agent for the Hermes Research
   Curriculum at Bronx Science. The fourth agent, and the only one no student
@@ -41,6 +41,25 @@ env_requires:
 
 # ---------------------------------------------------------------------------
 # Changelog
+#
+#   0.2.0 (2026-07-19) — grade-batch + key-management privacy hardening.
+#     NEW skill:
+#       grade-batch      — pulls one curriculum row (or a whole stage) across ALL
+#                          students at once as a grading sheet: who submitted, when,
+#                          an evidence signal, an open-link, and a PASS checkbox per
+#                          student. Turns ~110 per-student approval interruptions a
+#                          week into 3–5 grading sittings. Never evaluates student
+#                          writing; never writes to a student workspace. Bundled
+#                          scripts/grade_batch.py.
+#     manage-student-keys — provision_student_keys.py hardened:
+#       * PSEUDONYMOUS key names (`<cohort>-S<nnn>`), never the student's full name —
+#         a key name is OpenRouter account metadata that ZDR does NOT cover, so naming
+#         keys after minors leaked a name->research-activity link. The name<->pseudonym
+#         map is written to a local 0600 roster-map CSV that never leaves the machine.
+#       * --check now verifies ZDR is actually enforced and reports students at/near
+#         their spend cap (a cap is a hard lockout from required work).
+#       * NEW --topup <key-name> --limit <n> to raise an exhausted key's limit, with
+#         read-back verification.
 #
 #   0.1.0 (2026-07-11) — FIRST PUBLISHED RELEASE.
 #     Previously local-only: teacher-admin had no distribution.yaml, so it could
