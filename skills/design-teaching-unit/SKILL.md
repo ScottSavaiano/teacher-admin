@@ -5,7 +5,7 @@ description: Design the teaching UNIT for a single project-arc item — the seco
 
 # Design Teaching Unit
 
-**Last edited:** 2026-07-09 (Cowork — first authored). Second of the teacher-admin **teaching-layer** skills (`develop-arc-actions` is the first; a lesson/activity-authoring skill is the third). Framing: `design/workbenches-and-timeline-drive-2026-07-09.md` §7.0 (the three teaching layers).
+**Last edited:** 2026-08-02 (teacher-admin — reconciled to the as-built 4-level Master Curriculum Sheet schema: teaching now authored as **lesson (level-3) + objective (level-4) sub-rows** beneath each activity, dotted-numeric IDs (`5.1.1`, `5.1.1.1`), the new `Level` / `Lesson / LO title` / `part-of` columns, and the **Sheet-is-structure / Drive-subfolder-is-content** split (each lesson = a subfolder in `Master Curriculum Lessons/`). `Format` + `Assessment/rubric hook` columns dropped — they are files in the lesson subfolder. Level-2 rows are now called **activities**; their rhythm tag is **Mode**. Staged in `build/`, not republished.). Prior — 2026-07-09 (Cowork — first authored). Second of the teacher-admin **teaching-layer** skills (`develop-arc-actions` is the first; a lesson/activity-authoring skill is the third). Framing: `design/workbenches-and-timeline-drive-2026-07-09.md` §7.0 (the three teaching layers).
 *Editing convention: see `00-handoff.md` → "Editing conventions."*
 
 ## What this skill is
@@ -31,15 +31,15 @@ When the educator wants the **teaching design** for an arc item: "design the uni
 
 **1. Read the grounding.** The item's action breakdown (`develop-arc-actions` output in `project-arc-actions-outline`); the canonical arc (`three-stream-architecture-2026-07-06.md`); `program-context.md` (the year/phase, constraints); `cross-agent-obligations.md` + the dispatch contract (what the agents already do at this stage — to draw the boundary); `design/workbenches-and-timeline-drive-2026-07-09.md` (the milestone/timeline placement).
 
-**2. Extend the base table.** Take the item's base table (from `develop-arc-actions`) and **append the unit columns** to each action-row — never rewrite the base columns:
+**2. Add the lesson and objective sub-rows.** Beneath each activity that needs teaching (from `develop-arc-actions`), insert its **lessons** and their **learning objectives** as sub-rows in the Master Curriculum Sheet — never rewrite the base activity rows.
 
-- **Classroom foundation** — what the educator teaches live, cohort-wide, to ground this action (concept, disciplinary framing, worked example).
-- **Async lesson / activity** — the self-paced, topic/methods-*specific* piece the student works through outside class, tailored to their project (may be agent-hosted or assigned).
-- **Assignment** — the concrete task that drives the student to that row's `Output/outcome`, tied to its `Gate`.
-- **Format** — the modality of that row's teaching/deliverable (e.g., lecture, reading, worksheet, async module, discussion, lab, agent-tutored activity, quiz, presentation, poster).
-- **Assessment / rubric hook** — what "done/approved" means for that row (the criteria behind the ✓ or ★ in the base `Gate`).
+- **Lessons** are level-3 rows: ID = the activity ID + one dot (`5.1` → `5.1.1`, `5.1.2`). A lesson is what the educator teaches; it may attach under **any** activity regardless of that activity's **Mode** (a how-to lesson can live under an Explore or Investigate activity, not only a Learn one).
+- **Learning objectives** are level-4 rows beneath their lesson (`5.1.1` → `5.1.1.1`). **Design the lesson against its objectives:** define the activity's objectives first, divide them into lessons, then author.
+- Set the **`Level`** column on every row (`unit` / `activity` / `lesson` / `objective`) — it is the reliable level key (ID depth differs by block). Put the lesson title or objective statement in **`Lesson / LO title`**. Use **`part-of`** to link a lesson's "Part 2" under a later activity back to its Part-1 ID.
+- The teaching columns — **`Classroom foundation` · `Async lesson / activity` · `Assignment`** — live on **lesson rows**, and hold a short summary **plus a link** into that lesson's Drive subfolder (see Output).
+- Not every activity gets a lesson; a pure decision/gate activity (e.g. a Consult-mode gate) may have none.
 
-Where a teaching breakdown is **finer than a single action**, add **sub-rows** under it (e.g., 0.1.2.a, 0.1.2.b). Above the table, add a short **unit header**: the objective(s), the milestone/timeline placement (from the workbench note), and prerequisites.
+Above each unit's rows, keep a short **unit header**: the objective(s), the milestone/timeline placement (from the workbench note), and prerequisites.
 
 The **agent-vs-educator boundary is already carried by the base `AI's allowed role` column** — the unit complements it (the educator supplies foundations, standards, and the graded approval; the agents personalize and Socratically probe), so do not duplicate what the agents already do.
 
@@ -47,11 +47,15 @@ The **agent-vs-educator boundary is already carried by the base `AI's allowed ro
 
 ## Output
 
-The **base table extended** — the *same* per-item table `develop-arc-actions` produced, grown rightward with the unit columns (and, where needed, downward with sub-rows), plus a short unit header. One growing artifact per arc item, not a parallel document. Presented as a draft the educator refines. For a three-stream item, note whether the streams share one unit or get parallel treatments (educator decides).
+The **Master Curriculum Sheet, grown downward** with lesson + objective sub-rows beneath the item's activities — not a parallel document, and not new rightward columns on the activity row. The Sheet stays canonical for **structure**: which lessons and objectives exist, and their teaching summary.
+
+**Each lesson gets its own subfolder** in the Drive **`Master Curriculum Lessons/`** folder (e.g. `5.1.1-what-is-a-construct/`), holding the lesson's **file or files** — the class script, the async activity, the assignment, the **rubric/assessment**, and any artifact (slides, handout, HTML). The lesson row's teaching cells (`Classroom foundation` · `Async lesson / activity` · `Assignment`) carry a short summary **and a link** to that subfolder. This is why there are no `Format` or `Assessment/rubric hook` columns — format and assessment are **files in the lesson's subfolder**, not Sheet fields.
+
+Presented as a draft the educator refines. For a three-stream item, note whether the streams share one lesson set or get parallel treatments (educator decides).
 
 ## Boundaries
 
 - **A draft the educator refines.** Output is a first draft; the educator reviews, revises, and adds detail.
-- **Designs the unit, not the materials.** Stops at the unit design; the actual slides/handouts/activities are the later lesson-authoring skill.
+- **Designs the lesson structure, not the materials.** Stops at the lesson + objective rows on the Sheet (titles, objectives, teaching summaries, subfolder links); the actual materials (class script, slides, handouts, activities, rubric) are authored into each lesson's Drive subfolder by the later lesson-authoring step.
 - **Keeps the three teaching layers distinct**, and always draws the educator-vs-agent boundary (part G) so the unit complements the agents' Socratic teaching.
 - **No fabrication.** Ground the design in the arc, the action breakdown, and the real curriculum mechanisms; flag genuinely open choices as reasoned defaults for the educator.

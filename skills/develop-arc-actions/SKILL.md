@@ -5,7 +5,7 @@ description: Expand a single project-arc item (an Initiation step 0.1–0.8, or 
 
 # Develop Arc Actions
 
-**Last edited:** 2026-07-09 (Cowork — first authored). Part of the teacher-admin **teaching-layer buildout** (`design/workbenches-and-timeline-drive-2026-07-09.md` §7.0; `design/project-arc-actions-outline-2026-07-09.md` is the pattern exemplar this skill generalizes).
+**Last edited:** 2026-08-02 (teacher-admin — aligned to the as-built Sheet schema: `design-teaching-unit` now **adds lesson + objective sub-rows** beneath each activity (it does not append columns); "continuous beats" → **recurring activities**; added the note distinguishing the authoring-stage groupings from an activity's **Mode** tag. Staged in `build/`, not republished.). Prior — 2026-07-09 (Cowork — first authored). Part of the teacher-admin **teaching-layer buildout** (`design/workbenches-and-timeline-drive-2026-07-09.md` §7.0; `design/project-arc-actions-outline-2026-07-09.md` is the pattern exemplar this skill generalizes).
 *Editing convention: see `00-handoff.md` → "Editing conventions."*
 
 ## What this skill is
@@ -49,10 +49,12 @@ For the named arc item, produce a sub-numbered action breakdown using the house 
 - **Produce** — the concrete deliverable: the canonical graded output (a paragraph/section the *student* writes), or an ungraded log/artifact, named exactly (e.g., "Dataset Creation Paragraph," "Data Validity Log," "nine-item reading summaries").
 - **Verify** — the checkpoint: teacher per-output approval ✓, a five-question consultation ★, a Review-Agent QC audit + student spot-checks, or a DOI/data-validity check. Mark which.
 
+*(These four — Learn / Explore / Produce / Verify — are **authoring-stage groupings** for building the breakdown. They are distinct from an activity's **Mode** tag on the Sheet — Learn / Explore / Investigate / Draft / Consult — which is set per activity row.)*
+
 **3. Honor the invariants.** Every breakdown must:
 - Mark the **human gates** (✓ per-output approval, ★ five-question consultation) exactly where the dispatch contract places them.
 - Use the **seven-step loop** for the execution stages (18–25): Plan → Teach → Review-plan (Review Agent V7) → Approve (student+teacher) → Execute → Report → QC-audit (Review Agent R11/V5 + student spot-checks).
-- Assume the **continuous beats** (weekly journal / STS evidence bank; DOI-verified working bibliography) — note them, don't re-list every time.
+- Assume the **recurring activities** (weekly journal / STS evidence bank; DOI-verified working bibliography) — note them, don't re-list every time.
 - For the **three-stream repeats** (RQs, lit reviews, gaps, core-vs-extension execution), write each stream/stage out **in full and sequentially** (do not collapse to "same pattern") — each may get its own teaching materials downstream.
 
 **4. Keep the layer boundary.** Describe only **what the student does** (actions/deliverables). Do NOT author teaching (classroom lessons, async activities) — only *name* the "Learn" hooks where teaching will attach. That handoff is what `design-teaching-unit` consumes.
@@ -67,7 +69,7 @@ One **table per arc mini-unit**, one **row per sub-action**, with these base col
 - **AI's allowed role** — what the agents may do for that row, stated per-action — e.g. "Research agent gathers/executes — disclosed + cited"; "Mentor Socratic assist"; "Review agent QC-audit"; "**None for the prose** — feedback on ideas/structure only"; "Educator teaches; agent may host an async primer". This column carries who-does-what and the AI limit uniformly, so the student-writing boundary simply *falls out of the data* rather than being stated as a rule.
 - **Gate** — the checkpoint: ✓ teacher approval · ★ five-question consultation · QC audit · DOI/data-validity check · —.
 
-This is the **base table**. `design-teaching-unit` later **extends the same table** (appends its columns + sub-rows; never rewrites the base). Three-stream sets are expanded in full — each stream its own rows. Presented as a draft the educator refines. The reference instance is `design/project-arc-actions-table-2026-07-09.md`.
+This is the **base table**. `design-teaching-unit` later **adds lesson + objective sub-rows beneath each activity** (it never rewrites the base action rows). Three-stream sets are expanded in full — each stream its own rows. Presented as a draft the educator refines. The reference instance is `design/project-arc-actions-table-2026-07-09.md`.
 
 ## Boundaries
 

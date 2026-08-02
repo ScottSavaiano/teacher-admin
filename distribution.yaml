@@ -8,7 +8,7 @@
 # and any colleague being trained to run the program.
 
 name: teacher-admin
-version: 0.2.0
+version: 0.2.1
 description: |
   Teacher-Admin — the curriculum and operations agent for the Hermes Research
   Curriculum at Bronx Science. The fourth agent, and the only one no student
@@ -42,6 +42,12 @@ env_requires:
 # ---------------------------------------------------------------------------
 # Changelog
 #
+#   0.2.1 (2026-08-02) — Authoring-skill reconciliation to the as-built 4-level Master Curriculum
+#     schema + Drive-Mirror terminology. design-teaching-unit: lesson (level-3) + objective (level-4)
+#     sub-rows, dotted IDs, the Level / Lesson-LO-title / part-of columns, and the Sheet-is-structure /
+#     Drive-subfolder-is-content split (Format + Assessment columns dropped). develop-arc-actions:
+#     sub-row output, "continuous beats" -> "recurring activities", Mode clarifier. Doc/skill only; no
+#     script or operational behavior change.
 #   0.2.0 (2026-07-19) — grade-batch + key-management privacy hardening.
 #     NEW skill:
 #       grade-batch      — pulls one curriculum row (or a whole stage) across ALL
