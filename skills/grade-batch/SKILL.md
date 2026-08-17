@@ -35,7 +35,7 @@ one sitting.
 ```
 python3 scripts/grade_batch.py --row 9.3        # one curriculum row
 python3 scripts/grade_batch.py --stage 9        # every gated row in a stage (one tab each)
-python3 scripts/grade_batch.py --block INITIATION
+python3 scripts/grade_batch.py --block PROJECT ACTIVATION
 python3 scripts/grade_batch.py --row 9.3 --dry-run   # show what it would grade; create nothing
 ```
 

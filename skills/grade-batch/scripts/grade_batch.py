@@ -9,7 +9,7 @@ and irreducible; the INTERRUPTION overhead goes away.
 
     python3 grade_batch.py --row 9.3
     python3 grade_batch.py --stage 9
-    python3 grade_batch.py --block INITIATION --roster roster.csv
+    python3 grade_batch.py --block "PROJECT ACTIVATION" --roster roster.csv
 
 Produces a Google Sheet: students down the side, evidence across the top, a checkbox per student.
 You tick. Nothing is written back to a student's workspace, ever.
@@ -190,7 +190,7 @@ def main():
     g = p.add_mutually_exclusive_group()
     g.add_argument("--row", help="a single curriculum row, e.g. 9.3")
     g.add_argument("--stage", type=int, help="a whole stage, e.g. 9")
-    g.add_argument("--block", help="FOUNDATIONS | RECURRING | INITIATION | CYCLE")
+    g.add_argument("--block", help="FOUNDATIONS | RECURRING | PROJECT ACTIVATION | CYCLE")
     p.add_argument("--dry-run", action="store_true", help="show what would be graded; create nothing")
     args = p.parse_args()
 

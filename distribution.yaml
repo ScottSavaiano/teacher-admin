@@ -8,7 +8,7 @@
 # and any colleague being trained to run the program.
 
 name: teacher-admin
-version: 0.2.1
+version: 0.2.2
 description: |
   Teacher-Admin — the curriculum and operations agent for the Hermes Research
   Curriculum at Bronx Science. The fourth agent, and the only one no student
