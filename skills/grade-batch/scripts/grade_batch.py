@@ -145,9 +145,9 @@ STOP_FORM = {"paragraph", "section", "subsection", "statement", "note", "entry",
 STOP = STOP_VERB | STOP_FORM
 
 def _norm(s):
-    """Hyphens, underscores and case are NOT semantic. 'topic-gap' == 'Topic gap'.
+    """Hyphens, underscores and case are NOT semantic. 'problem-gap' == 'Topic gap'.
 
-    Learned the hard way: the action said 'topic-gap paragraph', the student's file said
+    Learned the hard way: the action said 'problem-gap paragraph', the student's file said
     '## Topic gap'. Unnormalised matching reported 'no section' for a student who had in fact
     written it — i.e. it would have marked completed work as missing, in front of the class.
     """
