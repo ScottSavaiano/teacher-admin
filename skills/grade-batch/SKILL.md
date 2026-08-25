@@ -1,6 +1,6 @@
 ---
 name: grade-batch
-description: Pull up one curriculum row (or a whole stage) across ALL students at once, as a grading sheet — who submitted, when, how much, a best-effort evidence signal, a link to open it, and a PASS checkbox per student. Fires on "grade stage 9", "let me approve the gap paragraphs", "who's behind on the lit review", "pull up row 14.3 for everyone", "I need to grade the topic RQs". Turns ~110 per-student approval interruptions a week into 3–5 grading sittings. It never evaluates student writing and never writes to a student's workspace.
+description: Pull up one curriculum row (or a whole stage) across ALL students at once, as a grading sheet — who submitted, when, how much, a best-effort evidence signal, a link to open it, and a PASS checkbox per student. Fires on "grade stage 9", "let me approve the gap paragraphs", "who's behind on the lit review", "pull up row 14.3 for everyone", "I need to grade the problem-related RQs". Turns ~110 per-student approval interruptions a week into 3–5 grading sittings. It never evaluates student writing and never writes to a student's workspace.
 ---
 
 # Grade Batch

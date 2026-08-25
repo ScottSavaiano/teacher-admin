@@ -21,8 +21,8 @@ The three curriculum-authoring skills, coarse → fine:
 
 The canonical arc (source of truth: `design/three-stream-architecture-2026-07-06.md` + the mentor architecture spec §4; enumerated in `design/project-arc-actions-outline-2026-07-09.md`):
 
-- **Phase 0 — Project Activation Sequence** (once, not re-run): 0.1 Discipline · 0.2 Topic · 0.3 Provisional problem + Topic reference stream · 0.4 Methods exploration (Methods-Setup ★) · 0.5 Core+Extension method selection · 0.6 Core/Extension reference streams · 0.7 Three-stream consolidation · 0.8 Freeze.
-- **Phase 1 — 25-Stage Cycle Template**, three parallel streams (**T** Topic-Related, **C** Core-Methods, **E** Extension-Methods): planning 1–16 (RQs 2–4, operationalization+dataset-validation 5, lit reviews 6–8, gaps 9–11, paper-structure 12–13, methodology 14, hypotheses 15, proposal/seal 16), IRB 17, execution 18–25 (core 18–21 then extension 22–25: Data, Analysis, Results, Discussion each).
+- **Phase 0 — Project Activation Sequence** (once, not re-run): 0.1 Discipline · 0.2 Topic · 0.3 Provisional problem + Problem-Related reference stream · 0.4 Methods exploration (Methods-Setup ★) · 0.5 Core+Extension method selection · 0.6 Core/Extension reference streams · 0.7 Three-stream consolidation · 0.8 Freeze.
+- **Phase 1 — 25-Stage Cycle Template**, three parallel streams (**T** Problem-Related, **C** Core-Methods, **E** Extension-Methods): planning 1–16 (RQs 2–4, operationalization+dataset-validation 5, lit reviews 6–8, gaps 9–11, paper-structure 12–13, methodology 14, hypotheses 15, proposal/seal 16), IRB 17, execution 18–25 (core 18–21 then extension 22–25: Data, Analysis, Results, Discussion each).
 
 ## When this skill fires
 
